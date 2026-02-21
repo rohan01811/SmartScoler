@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "subject": "Physics",
+    "question": "A ball is projected vertically upwards with a velocity of 20 m/s. What is the maximum height reached? (Take g = 10 m/s²)",
+    "options": ["10 m", "15 m", "20 m", "25 m"],
+    "answer": "20 m"
+  },
+  {
+    "id": 2,
+    "subject": "Physics",
+    "question": "The dimensional formula of force is:",
+    "options": ["MLT^-2", "ML^2T^-2", "MLT^-1", "M^0L^0T^0"],
+    "answer": "MLT^-2"
+  },
+  {
+    "id": 3,
+    "subject": "Chemistry",
+    "question": "Which of the following is not an example of a colloid?",
+    "options": ["Milk", "Smoke", "Salt solution", "Fog"],
+    "answer": "Salt solution"
+  },
+  {
+    "id": 4,
+    "subject": "Chemistry",
+    "question": "pH of a 0.001 M HCl solution is:",
+    "options": ["1", "2", "3", "11"],
+    "answer": "3"
+  },
+  {
+    "id": 5,
+    "subject": "Biology",
+    "question": "Which organelle is called the powerhouse of the cell?",
+    "options": ["Nucleus", "Mitochondria", "Ribosome", "Chloroplast"],
+    "answer": "Mitochondria"
+  },
+  {
+    "id": 6,
+    "subject": "Biology",
+    "question": "Which part of the brain controls respiration and heartbeat?",
+    "options": ["Cerebrum", "Cerebellum", "Medulla oblongata", "Pons"],
+    "answer": "Medulla oblongata"
+  }
+]
