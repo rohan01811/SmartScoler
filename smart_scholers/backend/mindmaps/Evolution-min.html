@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #FCFAF3;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#00ffff", "id": "Class 12 Important Questions", "label": "Class 12 Important Questions", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Chemistry", "label": "Chemistry", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Biology", "label": "Biology", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "English", "label": "English", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Accountancy", "label": "Accountancy", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Economics", "label": "Economics", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Business Studies", "label": "Business Studies", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Computer Science", "label": "Computer Science", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Political Science", "label": "Political Science", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Physical Education", "label": "Physical Education", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Geography", "label": "Geography", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Informatics Practices", "label": "Informatics Practices", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "History", "label": "History", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Chapter Wise Important Questions", "label": "Chapter Wise Important Questions", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "NCERT Solutions", "label": "NCERT Solutions", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Sample Papers", "label": "Sample Papers", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Key Formulas and Concepts", "label": "Key Formulas and Concepts", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Darwinian Theory of Evolution", "label": "Darwinian Theory of Evolution", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Antibiotic Resistance", "label": "Antibiotic Resistance", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Adaptive Radiation", "label": "Adaptive Radiation", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Evidence for Evolution", "label": "Evidence for Evolution", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Vistas", "label": "Vistas", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Flamingo", "label": "Flamingo", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Macro and Micro Economics", "label": "Macro and Micro Economics", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Notes", "label": "Notes", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "C++", "label": "C++", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Python", "label": "Python", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Importance for JEE and NEET", "label": "Importance for JEE and NEET", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Access to various subjects", "label": "Access to various subjects", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Practice Questions", "label": "Practice Questions", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Class 12 Study Materials", "label": "Class 12 Study Materials", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Maths Formulas", "label": "Maths Formulas", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "CBSE Notes", "label": "CBSE Notes", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Printable Worksheets", "label": "Printable Worksheets", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Mathematics", "label": "Mathematics", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "NCERT Books", "label": "NCERT Books", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "MCQ Questions", "label": "MCQ Questions", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Important Questions", "label": "Important Questions", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Exemplar Solutions", "label": "Exemplar Solutions", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Physics", "label": "Physics", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Biology Topics", "label": "Biology Topics", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Origin of Life", "label": "Origin of Life", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Evolution of Life Forms", "label": "Evolution of Life Forms", "shape": "box", "size": 30}, {"color": "#ffcc00", "id": "Human Evolution", "label": "Human Evolution", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Biology Evidence for Evolution", "label": "Biology Evidence for Evolution", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Fossil Records", "label": "Fossil Records", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Comparative Anatomy", "label": "Comparative Anatomy", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Biochemical Evidence", "label": "Biochemical Evidence", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Embryological Evidence", "label": "Embryological Evidence", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Evolution Concepts", "label": "Evolution Concepts", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Natural Selection", "label": "Natural Selection", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Genetic Drift", "label": "Genetic Drift", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Hardy-Weinberg Principle", "label": "Hardy-Weinberg Principle", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Speciation", "label": "Speciation", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Key Evolution Examples", "label": "Key Evolution Examples", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Darwin\u0027s Finches", "label": "Darwin\u0027s Finches", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Australian Marsupials", "label": "Australian Marsupials", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Homologous and Analogous Structures", "label": "Homologous and Analogous Structures", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Dryopithecus and Ramapithecus", "label": "Dryopithecus and Ramapithecus", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Homo habilis", "label": "Homo habilis", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Homo erectus", "label": "Homo erectus", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Neanderthal man", "label": "Neanderthal man", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Homo sapiens", "label": "Homo sapiens", "shape": "box", "size": 30}, {"color": "#00ffff", "id": "Study Resources", "label": "Study Resources", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "Previous Year Question Papers", "label": "Previous Year Question Papers", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "NCERT Exemplar", "label": "NCERT Exemplar", "shape": "box", "size": 30}, {"color": "#00ff66", "id": "RD Sharma Solutions", "label": "RD Sharma Solutions", "shape": "box", "size": 30}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "Class 12 Important Questions", "to": "Chemistry"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Biology"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "English"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Accountancy"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Economics"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Business Studies"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Computer Science"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Political Science"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Physical Education"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Geography"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "Informatics Practices"}, {"arrows": "to", "from": "Class 12 Important Questions", "to": "History"}, {"arrows": "to", "from": "Chemistry", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Chemistry", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Chemistry", "to": "Sample Papers"}, {"arrows": "to", "from": "Chemistry", "to": "Key Formulas and Concepts"}, {"arrows": "to", "from": "Biology", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Biology", "to": "Darwinian Theory of Evolution"}, {"arrows": "to", "from": "Biology", "to": "Antibiotic Resistance"}, {"arrows": "to", "from": "Biology", "to": "Adaptive Radiation"}, {"arrows": "to", "from": "Biology", "to": "Evidence for Evolution"}, {"arrows": "to", "from": "English", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "English", "to": "Vistas"}, {"arrows": "to", "from": "English", "to": "Flamingo"}, {"arrows": "to", "from": "Accountancy", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Accountancy", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Accountancy", "to": "Sample Papers"}, {"arrows": "to", "from": "Economics", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Economics", "to": "Macro and Micro Economics"}, {"arrows": "to", "from": "Business Studies", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Business Studies", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Business Studies", "to": "Notes"}, {"arrows": "to", "from": "Computer Science", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Computer Science", "to": "C++"}, {"arrows": "to", "from": "Computer Science", "to": "Python"}, {"arrows": "to", "from": "Political Science", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Political Science", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Physical Education", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Geography", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "Geography", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Informatics Practices", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "History", "to": "Chapter Wise Important Questions"}, {"arrows": "to", "from": "History", "to": "NCERT Solutions"}, {"arrows": "to", "from": "NCERT Solutions", "to": "Importance for JEE and NEET"}, {"arrows": "to", "from": "NCERT Solutions", "to": "Access to various subjects"}, {"arrows": "to", "from": "NCERT Solutions", "to": "Practice Questions"}, {"arrows": "to", "from": "Class 12 Study Materials", "to": "Maths Formulas"}, {"arrows": "to", "from": "Class 12 Study Materials", "to": "CBSE Notes"}, {"arrows": "to", "from": "Class 12 Study Materials", "to": "Printable Worksheets"}, {"arrows": "to", "from": "Class 12 Study Materials", "to": "Sample Papers"}, {"arrows": "to", "from": "Mathematics", "to": "NCERT Books"}, {"arrows": "to", "from": "Mathematics", "to": "MCQ Questions"}, {"arrows": "to", "from": "Mathematics", "to": "Important Questions"}, {"arrows": "to", "from": "Mathematics", "to": "Exemplar Solutions"}, {"arrows": "to", "from": "Physics", "to": "NCERT Solutions"}, {"arrows": "to", "from": "Physics", "to": "MCQ Questions"}, {"arrows": "to", "from": "Physics", "to": "Important Questions"}, {"arrows": "to", "from": "Physics", "to": "Exemplar Solutions"}, {"arrows": "to", "from": "Biology Topics", "to": "Origin of Life"}, {"arrows": "to", "from": "Biology Topics", "to": "Evolution of Life Forms"}, {"arrows": "to", "from": "Biology Topics", "to": "Evidence for Evolution"}, {"arrows": "to", "from": "Biology Topics", "to": "Adaptive Radiation"}, {"arrows": "to", "from": "Biology Topics", "to": "Human Evolution"}, {"arrows": "to", "from": "Human Evolution", "to": "Dryopithecus and Ramapithecus"}, {"arrows": "to", "from": "Human Evolution", "to": "Homo habilis"}, {"arrows": "to", "from": "Human Evolution", "to": "Homo erectus"}, {"arrows": "to", "from": "Human Evolution", "to": "Neanderthal man"}, {"arrows": "to", "from": "Human Evolution", "to": "Homo sapiens"}, {"arrows": "to", "from": "Biology Evidence for Evolution", "to": "Fossil Records"}, {"arrows": "to", "from": "Biology Evidence for Evolution", "to": "Comparative Anatomy"}, {"arrows": "to", "from": "Biology Evidence for Evolution", "to": "Biochemical Evidence"}, {"arrows": "to", "from": "Biology Evidence for Evolution", "to": "Embryological Evidence"}, {"arrows": "to", "from": "Evolution Concepts", "to": "Natural Selection"}, {"arrows": "to", "from": "Evolution Concepts", "to": "Genetic Drift"}, {"arrows": "to", "from": "Evolution Concepts", "to": "Hardy-Weinberg Principle"}, {"arrows": "to", "from": "Evolution Concepts", "to": "Speciation"}, {"arrows": "to", "from": "Key Evolution Examples", "to": "Darwin\u0027s Finches"}, {"arrows": "to", "from": "Key Evolution Examples", "to": "Australian Marsupials"}, {"arrows": "to", "from": "Key Evolution Examples", "to": "Homologous and Analogous Structures"}, {"arrows": "to", "from": "Study Resources", "to": "Previous Year Question Papers"}, {"arrows": "to", "from": "Study Resources", "to": "NCERT Exemplar"}, {"arrows": "to", "from": "Study Resources", "to": "RD Sharma Solutions"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
